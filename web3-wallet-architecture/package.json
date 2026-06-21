@@ -1,0 +1,18 @@
+{
+  "name": "web3-wallet-architecture",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev --filter=@web3-wallet/api-server --filter=@web3-wallet/client",
+    "dev:all": "turbo dev --filter=@web3-wallet/ethereum-testnet --filter=@web3-wallet/api-server --filter=@web3-wallet/client",
+    "dev:chain": "bun --cwd apps/ethereum-testnet run node",
+    "deploy:local": "bun --cwd apps/ethereum-testnet run deploy:local",
+    "lint": "turbo lint"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "turbo": "^2"
+  },
+  "packageManager": "bun@1.3.8"
+}
